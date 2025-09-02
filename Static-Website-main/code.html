@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        setInterval(myTimer, 1000);
+
+        function myTimer(){
+            const date = new Date();
+            document.getElementById("time").innerHTML = date.toLocaleTimeString();
+        }
+
+        function initialize(){
+            numberOutput = document.getElementById("numberout");
+            num=0;
+            display();
+            inf = 1;
+            go = 1;
+            const myInterval = null;
+        }
+
+        function countUp(){
+            num ++;
+            display();
+        }
+        
+        function countDown(){
+            num--;
+            display();
+        }
+
+        function display()
+			{
+				numberOutput.innerHTML = "Num: " + num;
+            }
+        function randomize(){
+            num = parseInt(Math.random() * 1000) + 1;
+            display();
+        }
+        
+        //setInterval(count, 500);
+
+        function count(){
+            num += inf;
+            display();
+        }
+
+
+        function revCount(){
+            inf*=-1;
+        }
+
+        function countMore(){
+            if(go==1){
+                go = 0;
+                myInterval = setInterval(count, 500);
+            }else if(go==0){
+                go = 1;
+                clearInterval(myInterval);
+            }
+        }
+
+        function incIncrement(){
+            inf ++;
+            display();
+        }
+
+        function decIncrement(){
+            inf--;
+        }
+
+        function incByTen(){
+            inf += 10;
+        }
+
+        function decByTen(){
+            inf -= 10;
+        }
+    </script>
+</head>
+<body onload = "initialize();">
+    <h1 id = "numberout"></h1>
+    <hr />
+    <button onclick = "countUp();">Count Up</button>
+    <hr />
+    <button onclick = "randomize();">Randomize</button>
+    <hr />
+    <button onclick = "countDown();">Count Down</button>
+    <hr />
+    <button onclick = "revCount();">Reverse</button>
+    <hr />
+    <button onclick = "countMore();">Toggle</button>
+    <hr />
+    <button onclick = "incIncrement();">Increase Increment</button>
+    <hr />
+    <button onclick = "decIncrement();">Decrease Increment</button>
+    <hr />
+    <button onclick = "incByTen();">Increase Incr by 10</button>
+    <hr />
+    <button onclick = "decByTen();">Decrease Incr by 10</button>
+    <p id = "time"></p>
+    <h2 id = "counting"></h2>
+</body>
+</html>
